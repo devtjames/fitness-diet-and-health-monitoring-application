@@ -1,0 +1,544 @@
+You are a senior PHP developer. Build a complete HND-level project titled:
+
+Design and Implementation of a Web-Based Fitness, Diet and Health Monitoring Application
+
+The system must be developed using Core PHP, MySQL, PDO, HTML, CSS, Bootstrap or TailwindCSS, JavaScript, and Chart.js.
+
+The application must allow users to register, login, create their health profile, track diet, exercise, water intake, weight progress, BMI, and view simple health recommendations. Admin should manage users, food categories, exercise categories, health tips, and view user activity summaries.
+
+The project must be clean, simple, fully responsive, and suitable for an HND final year project.
+
+PROJECT REQUIREMENTS
+
+1. Use Core PHP with PDO.
+2. Use MySQL database.
+3. Use session-based authentication.
+4. Use prepared statements for all database queries.
+5. Use clean folder structure.
+6. Use responsive UI for mobile, tablet, and desktop.
+7. Use Chart.js for dashboard charts.
+8. Use simple, readable code.
+9. Use reusable header, sidebar, navbar, and footer files.
+10. Separate admin pages from user pages.
+11. Add form validation on both frontend and backend.
+12. Add success and error messages.
+13. Protect all user and admin pages from unauthorised access.
+
+FOLDER STRUCTURE
+
+fitness-health-app/
+├── admin/
+│   ├── dashboard.php
+│   ├── users.php
+│   ├── food_categories.php
+│   ├── exercise_categories.php
+│   ├── health_tips.php
+│   └── reports.php
+├── auth/
+│   ├── login.php
+│   ├── register.php
+│   └── logout.php
+├── user/
+│   ├── dashboard.php
+│   ├── health_profile.php
+│   ├── meal_logs.php
+│   ├── exercise_logs.php
+│   ├── water_logs.php
+│   ├── weight_logs.php
+│   ├── recommendations.php
+│   └── progress.php
+├── config/
+│   └── database.php
+├── includes/
+│   ├── header.php
+│   ├── sidebar.php
+│   ├── navbar.php
+│   ├── footer.php
+│   └── auth_check.php
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── database/
+│   └── fitness_health.sql
+├── index.php
+└── README.md
+
+DATABASE TABLES
+
+Create the following tables:
+
+1. users
+
+* id
+* full_name
+* email
+* password
+* role ENUM('admin','user')
+* status ENUM('active','blocked')
+* created_at
+
+2. health_profiles
+
+* id
+* user_id
+* age
+* gender
+* height_cm
+* weight_kg
+* activity_level
+* fitness_goal
+* bmi
+* bmi_status
+* created_at
+* updated_at
+
+3. meal_logs
+
+* id
+* user_id
+* meal_type
+* food_name
+* quantity
+* calories
+* log_date
+* created_at
+
+4. exercise_logs
+
+* id
+* user_id
+* exercise_name
+* duration_minutes
+* calories_burned
+* log_date
+* created_at
+
+5. water_logs
+
+* id
+* user_id
+* amount_litres
+* log_date
+* created_at
+
+6. weight_logs
+
+* id
+* user_id
+* weight_kg
+* log_date
+* created_at
+
+7. food_categories
+
+* id
+* category_name
+* description
+* created_at
+
+8. exercise_categories
+
+* id
+* category_name
+* description
+* created_at
+
+9. health_tips
+
+* id
+* title
+* content
+* category
+* created_at
+
+10. recommendations
+
+* id
+* bmi_status
+* fitness_goal
+* recommendation_text
+* created_at
+
+MODULE 1: DATABASE AND PROJECT SETUP
+
+Create the project folder structure.
+
+Create database connection using PDO inside config/database.php.
+
+Create the SQL file inside database/fitness_health.sql.
+
+Create all database tables.
+
+Insert one default admin account:
+Email: [admin@example.com](mailto:admin@example.com)
+Password: admin123
+
+Hash all passwords using password_hash().
+
+MODULE 2: AUTHENTICATION MODULE
+
+Create user registration page.
+
+Registration fields:
+
+* Full name
+* Email
+* Password
+* Confirm password
+
+Rules:
+
+* Email must be unique.
+* Password and confirm password must match.
+* Password must be hashed.
+* New users should have role user.
+* New users should have active status.
+
+Create login page.
+
+Login rules:
+
+* User can login with email and password.
+* Check password using password_verify().
+* Redirect admin to admin/dashboard.php.
+* Redirect normal user to user/dashboard.php.
+* Blocked users should not login.
+
+Create logout page that destroys session.
+
+Create auth_check.php to protect private pages.
+
+MODULE 3: USER DASHBOARD
+
+Create user dashboard showing:
+
+* Current BMI
+* BMI status
+* Total calories consumed today
+* Total calories burned today
+* Water intake today
+* Current weight
+* Fitness goal
+* Latest health tip
+
+Add chart cards using Chart.js:
+
+* Weekly calories chart
+* Weekly exercise chart
+* Weight progress chart
+
+If user has not created health profile, show alert:
+“Please complete your health profile to start tracking your progress.”
+
+MODULE 4: HEALTH PROFILE MODULE
+
+Create health profile page.
+
+Fields:
+
+* Age
+* Gender
+* Height in cm
+* Weight in kg
+* Activity level
+* Fitness goal
+
+Fitness goals:
+
+* Lose weight
+* Gain weight
+* Maintain weight
+* Build muscle
+* Improve general fitness
+
+Activity levels:
+
+* Low
+* Moderate
+* High
+
+Calculate BMI:
+BMI = weight_kg / ((height_cm / 100) * (height_cm / 100))
+
+BMI status:
+
+* Underweight: BMI below 18.5
+* Normal: BMI 18.5 to 24.9
+* Overweight: BMI 25 to 29.9
+* Obese: BMI 30 and above
+
+Allow user to create and update health profile.
+
+MODULE 5: DIET TRACKING MODULE
+
+Create meal log page.
+
+User can add daily meals.
+
+Fields:
+
+* Meal type: Breakfast, Lunch, Dinner, Snack
+* Food name
+* Quantity
+* Calories
+* Date
+
+Features:
+
+* Add meal log
+* Edit meal log
+* Delete meal log
+* View meal logs by date
+* Show total calories for selected date
+
+MODULE 6: EXERCISE TRACKING MODULE
+
+Create exercise log page.
+
+Fields:
+
+* Exercise name
+* Duration in minutes
+* Calories burned
+* Date
+
+Features:
+
+* Add exercise log
+* Edit exercise log
+* Delete exercise log
+* View exercise logs by date
+* Show total calories burned for selected date
+
+MODULE 7: WATER INTAKE MODULE
+
+Create water intake page.
+
+Fields:
+
+* Amount in litres
+* Date
+
+Features:
+
+* Add water intake
+* Edit water intake
+* Delete water intake
+* View daily total water intake
+
+Show simple target:
+Daily water target: 2.5 litres
+
+Show progress percentage:
+(amount_taken / 2.5) * 100
+
+MODULE 8: WEIGHT PROGRESS MODULE
+
+Create weight log page.
+
+Fields:
+
+* Weight in kg
+* Date
+
+Features:
+
+* Add weight record
+* Edit weight record
+* Delete weight record
+* Show weight history
+* Display weight progress chart using Chart.js
+
+MODULE 9: RECOMMENDATION MODULE
+
+Create recommendations page.
+
+Recommendations should be based on:
+
+* BMI status
+* Fitness goal
+
+Examples:
+If BMI is underweight and goal is gain weight:
+Recommend more healthy calories, protein-rich foods, and strength training.
+
+If BMI is overweight and goal is lose weight:
+Recommend calorie control, regular exercise, water intake, and reduced sugary food.
+
+If BMI is normal and goal is maintain weight:
+Recommend balanced diet, regular workout, and consistent tracking.
+
+Keep recommendations simple and educational.
+
+MODULE 10: ADMIN DASHBOARD
+
+Create admin dashboard showing:
+
+* Total users
+* Total meal logs
+* Total exercise logs
+* Total health tips
+* Active users
+* Blocked users
+
+Add simple charts:
+
+* User registration chart
+* Daily activity summary chart
+
+MODULE 11: ADMIN USER MANAGEMENT
+
+Admin can:
+
+* View all users
+* Search users
+* Block user
+* Activate user
+* Delete user
+
+Admin should not delete own account.
+
+MODULE 12: FOOD CATEGORY MANAGEMENT
+
+Admin can:
+
+* Add food category
+* Edit food category
+* Delete food category
+* View food categories
+
+Fields:
+
+* Category name
+* Description
+
+MODULE 13: EXERCISE CATEGORY MANAGEMENT
+
+Admin can:
+
+* Add exercise category
+* Edit exercise category
+* Delete exercise category
+* View exercise categories
+
+Fields:
+
+* Category name
+* Description
+
+MODULE 14: HEALTH TIPS MANAGEMENT
+
+Admin can:
+
+* Add health tip
+* Edit health tip
+* Delete health tip
+* View health tips
+
+Fields:
+
+* Title
+* Content
+* Category
+
+Categories:
+
+* Diet
+* Fitness
+* Water
+* Weight
+* General health
+
+MODULE 15: REPORTS MODULE
+
+Admin can view basic reports:
+
+* Users with completed health profiles
+* Users without health profiles
+* Most active users
+* Daily meal log count
+* Daily exercise log count
+* Weight tracking records
+
+Keep reports simple and readable.
+
+MODULE 16: UI DESIGN REQUIREMENTS
+
+Build a clean and modern UI.
+
+Use:
+
+* Sidebar navigation
+* Top navbar
+* Dashboard cards
+* Tables
+* Forms
+* Buttons
+* Alerts
+* Charts
+* Mobile-friendly layout
+
+The design should be fully responsive on:
+
+* Mobile phones
+* Tablets
+* Laptops
+* Desktop screens
+
+Use a simple health-style color scheme:
+
+* Green
+* Blue
+* White
+* Light gray
+
+MODULE 17: SECURITY REQUIREMENTS
+
+Use:
+
+* PDO prepared statements
+* password_hash()
+* password_verify()
+* session protection
+* role-based access control
+* input validation
+* htmlspecialchars() when displaying user data
+* protected admin pages
+* protected user pages
+
+Do not allow users to access admin pages.
+
+Do not allow admin-only actions from normal users.
+
+MODULE 18: FINAL TOUCHES
+
+Create README.md with:
+
+* Project title
+* Project description
+* Features
+* Technologies used
+* Installation steps
+* Default admin login
+* Database setup guide
+
+Test all modules.
+
+Make sure:
+
+* Registration works
+* Login works
+* Admin login works
+* User dashboard works
+* BMI calculation works
+* Meal logs work
+* Exercise logs work
+* Water logs work
+* Weight logs work
+* Charts display correctly
+* Admin CRUD pages work
+* Reports display correctly
+* Pages are responsive
+
+Build this project module by module. After each module, ensure the pages work correctly before moving to the next module.
